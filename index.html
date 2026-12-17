@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER AI — Умный гардероб и ИИ-стилист</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#F6F1EA] text-[#2A211C] min-h-screen font-sans antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-[#D8CBB8] bg-[#FAF7F2]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#2A211C] text-[#F6F1EA] flex items-center justify-center font-serif text-lg">A</div>
+        <div>
+          <h1 class="font-serif text-xl tracking-wide font-semibold leading-none">ATELIER AI</h1>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#7D6E61]">Smart Wardrobe & Stylist</p>
+        </div>
+      </div>
+
+      <nav class="hidden sm:flex items-center gap-1 bg-[#EDE4D7] p-1 rounded-full">
+        <button data-tab="wardrobe" class="tab-btn active px-4 py-1.5 rounded-full text-sm transition">Гардероб</button>
+        <button data-tab="stylist" class="tab-btn px-4 py-1.5 rounded-full text-sm transition">ИИ-Стилист</button>
+        <button data-tab="builder" class="tab-btn px-4 py-1.5 rounded-full text-sm transition">Конструктор</button>
+        <button data-tab="analytics" class="tab-btn px-4 py-1.5 rounded-full text-sm transition">Аналитика</button>
+      </nav>
+
+      <button id="openAddModalBtn" class="bg-[#2A211C] hover:bg-[#43352D] text-[#F6F1EA] text-sm px-4 py-2 rounded-full transition flex items-center gap-2">
+        <span>+</span>
+        <span class="hidden sm:inline">Добавить вещь</span>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div class="sm:hidden flex items-center justify-around border-t border-[#E5DACB] bg-[#FAF7F2] px-2 py-1.5">
+      <button data-tab="wardrobe" class="tab-btn active px-3 py-1 rounded-full text-xs">Гардероб</button>
+      <button data-tab="stylist" class="tab-btn px-3 py-1 rounded-full text-xs">Стилист</button>
+      <button data-tab="builder" class="tab-btn px-3 py-1 rounded-full text-xs">Образ</button>
+      <button data-tab="analytics" class="tab-btn px-3 py-1 rounded-full text-xs">Статистика</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- TAB 1: WARDROBE -->
+    <section id="tab-wardrobe" class="tab-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-3xl font-medium">Мой гардероб</h2>
+          <p class="text-sm text-[#7D6E61] mt-1">Оцифруйте вещи с фото, отмечайте частоту носки и фильтруйте по категориям.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="categoryFilters">
+          <button data-cat="all" class="filter-chip active">Все</button>
+          <button data-cat="top" class="filter-chip">Верх</button>
+          <button data-cat="bottom" class="filter-chip">Низ</button>
+          <button data-cat="outerwear" class="filter-chip">Верхняя одежда</button>
+          <button data-cat="shoes" class="filter-chip">Обувь</button>
+          <button data-cat="accessory" class="filter-chip">Аксессуары</button>
+        </div>
+      </div>
+
+      <div id="wardrobeGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      <div id="emptyWardrobe" class="hidden text-center py-16 border border-dashed border-[#CBBBA4] rounded-2xl bg-[#FAF7F2]">
+        <p class="font-serif text-2xl text-[#5E5044]">В этой категории пока пусто</p>
+        <p class="text-sm text-[#8C7B6B] mt-1">Загрузите фотографию своей вещи, чтобы начать собирать капсулу.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI STYLIST -->
+    <section id="tab-stylist" class="tab-panel hidden space-y-6">
+      <div class="bg-[#FAF7F2] border border-[#E2D6C5] rounded-2xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-3xl font-medium">Подбор образа по погоде и поводу</h2>
+            <p class="text-sm text-[#7D6E61] mt-1">Приложение скомбинирует вещи из вашего шкафа с учётом температуры, сезона и стиля.</p>
+          </div>
+          <button id="generateOutfitsBtn" class="bg-[#2A211C] hover:bg-[#43352D] text-[#F6F1EA] px-6 py-2.5 rounded-full text-sm font-medium transition shrink-0">
+            Подобрать комбинации
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1.5">Повод</label>
+            <select id="occasionSelect" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2A211C]">
+              <option value="casual">Повседневный (Casual)</option>
+              <option value="office">Офис / Деловая встреча</option>
+              <option value="evening">Вечерний выход / Свидание</option>
+              <option value="sport">Прогулка / Активный отдых</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1.5">Погода</label>
+            <select id="weatherSelect" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2A211C]">
+              <option value="warm">Тепло (+18°C и выше)</option>
+              <option value="mild">Прохладно (+8°C ... +17°C)</option>
+              <option value="cold">Холодно (ниже +8°C)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1.5">Gemini API Key (опционально)</label>
+            <input id="apiKeyInput" type="password" placeholder="Для живых советов ИИ-стилиста" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2A211C]" />
+          </div>
+        </div>
+      </div>
+
+      <div id="stylistResults" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- TAB 3: MANUAL BUILDER -->
+    <section id="tab-builder" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="font-serif text-3xl font-medium">Конструктор образа</h2>
+        <p class="text-sm text-[#7D6E61] mt-1">Выберите по одной вещи из каждой категории и сохраните готовый лук.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-[#FAF7F2] border border-[#E2D6C5] rounded-2xl p-5 space-y-5" id="builderSelectors"></div>
+
+        <div class="bg-[#FAF7F2] border border-[#E2D6C5] rounded-2xl p-5 flex flex-col justify-between h-fit sticky top-24">
+          <div>
+            <h3 class="font-serif text-2xl mb-3">Текущий лук</h3>
+            <div id="builderPreview" class="space-y-3 text-sm text-[#7D6E61]">
+              Выберите вещи слева, чтобы собрать образ.
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-3">
+            <input id="outfitNameInput" type="text" placeholder="Название образа (напр. Кофе в центре)" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-[#2A211C]" />
+            <button id="saveOutfitBtn" class="w-full bg-[#2A211C] hover:bg-[#43352D] text-[#F6F1EA] py-2.5 rounded-full text-sm transition">
+              Сохранить образ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4">
+        <h3 class="font-serif text-2xl mb-4">Сохранённые образы</h3>
+        <div id="savedOutfitsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="font-serif text-3xl font-medium">Аналитика гардероба</h2>
+        <p class="text-sm text-[#7D6E61] mt-1">Отслеживайте частоту носки и находите вещи, которые давно не надевали.</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="statsCards"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-[#FAF7F2] border border-[#E2D6C5] rounded-2xl p-6">
+          <h3 class="font-serif text-2xl mb-4">Распределение по категориям</h3>
+          <div id="categoryBars" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-[#FAF7F2] border border-[#E2D6C5] rounded-2xl p-6">
+          <h3 class="font-serif text-2xl mb-4">Топ часто носимых вещей</h3>
+          <div id="topWornList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD ITEM MODAL -->
+  <div id="addModal" class="fixed inset-0 bg-[#2A211C]/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-[#FAF7F2] border border-[#D8CBB8] rounded-2xl w-full max-w-md p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl">Новая вещь</h3>
+        <button id="closeAddModalBtn" class="text-[#7D6E61] hover:text-[#2A211C] text-xl leading-none">&times;</button>
+      </div>
+
+      <form id="addItemForm" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1">Название</label>
+          <input id="itemName" required type="text" placeholder="Бежевый тренч" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-[#2A211C]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1">Категория</label>
+            <select id="itemCategory" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3 py-2 text-sm focus:outline-none">
+              <option value="top">Верх</option>
+              <option value="bottom">Низ</option>
+              <option value="outerwear">Верхняя одежда</option>
+              <option value="shoes">Обувь</option>
+              <option value="accessory">Аксессуары</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1">Сезон</label>
+            <select id="itemSeason" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3 py-2 text-sm focus:outline-none">
+              <option value="all">Всесезонно</option>
+              <option value="warm">Тепло</option>
+              <option value="mild">Демисезон</option>
+              <option value="cold">Холодно</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1">Стиль</label>
+            <select id="itemStyle" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3 py-2 text-sm focus:outline-none">
+              <option value="casual">Casual</option>
+              <option value="office">Офис</option>
+              <option value="evening">Вечерний</option>
+              <option value="sport">Спорт</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1">Цвет</label>
+            <input id="itemColor" type="text" placeholder="Бежевый" class="w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2 text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#7D6E61] mb-1">Фотография вещи</label>
+          <input id="itemPhoto" type="file" accept="image/*" class="w-full text-sm text-[#7D6E61] file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#EDE4D7] file:text-[#2A211C] hover:file:bg-[#E1D4C2]" />
+        </div>
+
+        <button type="submit" class="w-full bg-[#2A211C] hover:bg-[#43352D] text-[#F6F1EA] py-2.5 rounded-full text-sm font-medium transition">
+          Сохранить в гардероб
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

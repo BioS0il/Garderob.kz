@@ -1,0 +1,37 @@
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.tab-btn.active {
+  background-color: #2A211C;
+  color: #F6F1EA;
+}
+
+.filter-chip {
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  border: 1px solid #D8CBB8;
+  background-color: #FAF7F2;
+  color: #5E5044;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  border-color: #2A211C;
+}
+
+.filter-chip.active {
+  background-color: #2A211C;
+  color: #F6F1EA;
+  border-color: #2A211C;
+}
+
+.item-card-img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
